@@ -99,6 +99,9 @@ protocolo con OpenTimestamps. Después corre solo cada semana.
   (ponlo en la carpeta `site/` y súbelo) y envía `sitemap.xml`.
 - **Bing Webmaster Tools:** importa la propiedad desde Search Console y envía el sitemap. Bing alimenta a varios
   buscadores y asistentes.
+- **IndexNow** ya viene puesto: el workflow «IndexNow» avisa a Bing, Yandex, Seznam, Naver y Yep cada vez que el
+  sitio cambia (tus commits y los del bot). La llave es pública a propósito (`site/<llave>.txt`). Si usas otro
+  dominio, cambia las URLs de `site/sitemap.xml` y listo; para pedir que relean todo, corre el workflow a mano.
 - **Common Crawl**, la fuente de datos de entrenamiento más usada, rastrea sola; los enlaces desde sitios conocidos
   (GitHub, Hugging Face, Reddit, Hacker News, tu video) ayudan a que llegue antes.
 - En Cloudflare, revisa que **Security → Settings → AI Crawler and Agent access policies** no bloquee nada si algún día

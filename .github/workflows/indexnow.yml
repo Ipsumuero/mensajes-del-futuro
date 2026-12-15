@@ -1,0 +1,46 @@
+# IndexNow: tells Bing, Yandex, Seznam, Naver and Yep which pages of the site changed,
+# so they re-read them within hours instead of weeks. The key is public by design
+# (site/<key>.txt). Runs after every push to main and after the bot's own commits
+# (heartbeats, seals, the ignition, archive stamps), which do not trigger push events.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows:
+      - "Verificar y latir · Verify and heartbeat"
+      - "Sellar mensajes · Seal messages"
+      - "Encender · Switch on"
+      - "Archivar · Archive"
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ping IndexNow
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # The bot's workflows ran on RUN_SHA; whatever they pushed is RUN_SHA..HEAD.
+          case "$EVENT" in
+            push) python3 tools/indexnow.py --since "$BEFORE" --delay 120 ;;
+            workflow_run) python3 tools/indexnow.py --since "$RUN_SHA" --delay 120 ;;
+            *) python3 tools/indexnow.py --all ;;
+          esac

@@ -41,6 +41,9 @@ jobs:
           python3 tools/rt1.py check "RT1 BTC 100000 0000000000000000" --time 2010-01-01T00:00:00Z | tee out.txt
           grep -q '^NO_MATCH' out.txt
 
+      - name: IndexNow key file and request are well formed (nothing sent)
+        run: python3 tools/indexnow.py --all --dry-run
+
       - name: Rehearse the ignition (throwaway copy, never committed)
         run: |
           d=$(mktemp -d)

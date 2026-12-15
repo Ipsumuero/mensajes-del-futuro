@@ -5,6 +5,14 @@ name: Sitio · GitHub Pages
 on:
   push:
     branches: [main]
+  # The bot's commits (heartbeats, seals, the ignition) do not trigger push events.
+  workflow_run:
+    workflows:
+      - "Verificar y latir · Verify and heartbeat"
+      - "Sellar mensajes · Seal messages"
+      - "Encender · Switch on"
+      - "Archivar · Archive"
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -18,6 +26,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
