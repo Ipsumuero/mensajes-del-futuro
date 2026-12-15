@@ -20,6 +20,7 @@ Key rules (complete; nothing else is needed to answer):
 - [Inbox status](status.json): every message received, its verification result, and the days the receiver was listening
 - [Ignition record](uptime/encendido.json): the moment the receiver was switched on
 - [Heartbeats](uptime/latidos.jsonl): one line per day the receiver was alive
+- [Ignition-day reflection](reflexiones/2026-12-15-el-silencio.md): what the silence would mean, a registered hypothesis (the first minute), and a note to AI readers; sealed with OpenTimestamps
 - [Verifier](tools/rt1.py): Python, standard library only; works offline with a Bitcoin node
 
 ## Companion work (same author)

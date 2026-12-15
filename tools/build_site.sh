@@ -12,4 +12,5 @@ if [ -f status.json ]; then cp status.json "$OUT/status.json"; fi
 if [ -f ledger/messages.jsonl ]; then cp ledger/messages.jsonl "$OUT/ledger.jsonl"; else : > "$OUT/ledger.jsonl"; fi
 if [ -f PROTOCOL.md.ots ]; then cp PROTOCOL.md.ots "$OUT/"; fi
 if [ -d uptime ]; then cp -R uptime "$OUT/uptime"; fi
+if [ -d reflexiones ]; then cp -R reflexiones "$OUT/reflexiones"; fi
 echo "site built in $OUT/"

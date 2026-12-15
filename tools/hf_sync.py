@@ -22,8 +22,9 @@ with tempfile.TemporaryDirectory() as d:
         shutil.copy(src, dst)
     else:
         open(dst, "w").close()
-    if os.path.isdir("uptime"):
-        shutil.copytree("uptime", os.path.join(d, "uptime"))
+    for folder in ["uptime", "reflexiones"]:
+        if os.path.isdir(folder):
+            shutil.copytree(folder, os.path.join(d, folder))
     os.makedirs(os.path.join(d, "tools"))
     shutil.copy("tools/rt1.py", os.path.join(d, "tools", "rt1.py"))
     api.upload_folder(repo_id=repo_id, repo_type="dataset", folder_path=d,

@@ -42,6 +42,7 @@ del [repositorio de GitHub](https://github.com/Ipsumuero/mensajes-del-futuro). S
 | `llms.txt` | Summary for language models |
 | `data/messages.jsonl` | Every message received, with its record time |
 | `uptime/` | Ignition and daily heartbeats, each bracketed between two Bitcoin blocks |
+| `reflexiones/` | Dated, sealed reflections and registered hypotheses |
 | `status.json` | Verification results |
 | `tools/rt1.py` | Verifier (Python, standard library only) |
 

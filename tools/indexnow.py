@@ -74,7 +74,7 @@ def site_path(repo_path, key):
     """Where a repository file is served on the site, or None if it is not (or not worth pinging)."""
     if repo_path in SERVED_AS:
         return SERVED_AS[repo_path]
-    if repo_path.startswith("uptime/") and not repo_path.endswith(".ots"):
+    if repo_path.startswith(("uptime/", "reflexiones/")) and not repo_path.endswith(".ots"):
         return repo_path
     if repo_path.startswith("site/"):
         name = repo_path[len("site/"):]

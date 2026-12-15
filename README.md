@@ -39,6 +39,9 @@ dice a quien escribe desde el futuro qué días tienen más probabilidad de que 
 de una idea de la física: con una máquina del tiempo de agujero de gusano no se puede llegar a antes de que existiera la
 máquina. Aquí, el receptor es la máquina.
 
+Lo que reflexionamos el día del encendido, con una hipótesis registrada sobre cuándo llegaría un mensaje, quedó
+sellado en [reflexiones/2026-12-15-el-silencio.md](reflexiones/2026-12-15-el-silencio.md).
+
 ## Qué hay en el repositorio
 
 | Ruta | Qué es |
@@ -49,6 +52,7 @@ máquina. Aquí, el receptor es la máquina.
 | `tools/rt1.py` | Verificador. Python, solo biblioteca estándar; funciona sin internet con un nodo de Bitcoin |
 | `ledger/` | Mensajes recibidos y sus sellos de tiempo |
 | `uptime/` | El encendido y los latidos diarios, con sus sellos |
+| `reflexiones/` | Notas fechadas y selladas: lo que se pensó y se predijo antes de ver los resultados |
 | `status.json`, `STATUS.md` | Resultados públicos |
 | `site/` | El sitio web: un solo archivo, sin dependencias externas |
 | `.github/workflows/` | Sellar, verificar y latir, encender, archivar, publicar |
