@@ -1,5 +1,5 @@
 # Mirror of the protocol and the ledger as a Hugging Face dataset.
-# Needs the secret HF_TOKEN (a write token). The dataset id defaults to Ipsumuero/mensajes-del-futuro;
+# Needs the secret HF_TOKEN (a write token). The dataset id defaults to JaimeIpsumuero/mensajes-del-futuro;
 # set the variable HF_DATASET to use another one. Without the token it does nothing.
 name: Hugging Face
 
@@ -24,7 +24,7 @@ jobs:
       - name: Upload to the Hub
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_DATASET: ${{ vars.HF_DATASET || 'Ipsumuero/mensajes-del-futuro' }}
+          HF_DATASET: ${{ vars.HF_DATASET || 'JaimeIpsumuero/mensajes-del-futuro' }}
         run: |
           if [ -z "$HF_TOKEN" ] || [ -z "$HF_DATASET" ]; then echo "Hugging Face not configured, skipping"; exit 0; fi
           pip install --quiet huggingface_hub
