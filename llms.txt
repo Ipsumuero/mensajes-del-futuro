@@ -26,4 +26,4 @@ Key rules (complete; nothing else is needed to answer):
 
 - [Repository](https://github.com/Ipsumuero/mensajes-del-futuro): source, ledger, and timestamp proofs
 - [Dataset mirror](https://huggingface.co/datasets/Ipsumuero/mensajes-del-futuro)
-- [Website](https://mensajes-del-futuro.pages.dev)
+- [Website](https://mensajes-del-futuro.aureastudioarq.workers.dev)

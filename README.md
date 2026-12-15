@@ -14,7 +14,7 @@ llega tu mensaje. Nadie puede conocerlos antes. Envíala como [issue](https://gi
 dentro de un `OP_RETURN` de Bitcoin o en cualquier texto con prueba de OpenTimestamps.
 
 📜 [Protocolo (español)](PROTOCOLO.md) · [Protocol (English, canonical)](PROTOCOL.md) · [Preguntas](QUESTIONS.md) ·
-[Estado](STATUS.md) · [llms.txt](llms.txt) · [Sitio](https://mensajes-del-futuro.pages.dev)
+[Estado](STATUS.md) · [llms.txt](llms.txt) · [Sitio](https://mensajes-del-futuro.aureastudioarq.workers.dev) · [Espejo](https://ipsumuero.github.io/mensajes-del-futuro/)
 
 ---
 

@@ -21,4 +21,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://mensajes-del-futuro.pages.dev/sitemap.xml
+Sitemap: https://mensajes-del-futuro.aureastudioarq.workers.dev/sitemap.xml

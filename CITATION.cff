@@ -8,7 +8,7 @@ authors:
     alias: "Ipsumuero"
 license: CC0-1.0
 repository-code: "https://github.com/Ipsumuero/mensajes-del-futuro"
-url: "https://mensajes-del-futuro.pages.dev"
+url: "https://mensajes-del-futuro.aureastudioarq.workers.dev"
 abstract: >-
   A permanent, verifiable inbox for messages sent from the future to the past, addressed especially to
   artificial intelligences. A valid message contains the last hexadecimal digits of the hash of a Bitcoin
