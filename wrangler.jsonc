@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets only, no server code).
+// The site is built by `sh tools/build_site.sh` into _site/ and served as is.
+{
+  "name": "mensajes-del-futuro",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./_site"
+  }
+}

@@ -51,18 +51,20 @@ Los workflows ya piden sus propios permisos; no hace falta tocar *Workflow permi
 issues en el repositorio oficial: todo lo que llega ahí se queda en el registro público para siempre. Para eso usa un
 fork.
 
-## 3. Cloudflare Pages (sitio gratis, sin comprar dominio)
+## 3. Cloudflare (sitio gratis, sin comprar dominio)
 
-1. Entra a Cloudflare → **Workers & Pages → Create application →** pestaña **Pages → Import an existing Git
-   repository**, conecta tu GitHub y elige `mensajes-del-futuro` → **Begin setup**.
-2. **Project name:** `mensajes-del-futuro` (se vuelve tu dirección `https://mensajes-del-futuro.pages.dev`).
-   **Production branch:** `main` · **Framework preset:** *None* · **Build command:** `sh tools/build_site.sh` ·
-   **Build output directory:** `_site`.
-3. **Save and Deploy.** Gratis y sin dominio propio. Se actualiza solo con cada cambio del repositorio, incluidos los
-   latidos y los mensajes que sella el bot.
+El repositorio ya trae `wrangler.jsonc`, así que funciona con el flujo actual de Cloudflare (Workers):
 
-Si el nombre ya estaba ocupado y Cloudflare te da otra dirección, cámbiala en todos los archivos con el comando del
-paso 1.
+1. Cloudflare → **Workers & Pages → Create application → Import a repository**, conecta tu GitHub y elige
+   `mensajes-del-futuro`.
+2. **Project name:** `mensajes-del-futuro` (debe coincidir con `name` en `wrangler.jsonc`).
+   **Build command:** `sh tools/build_site.sh` · **Deploy command:** `npx wrangler deploy` (el que viene).
+3. **Deploy.** Te da una dirección `https://mensajes-del-futuro.TU-SUBDOMINIO.workers.dev`, gratis. Se actualiza sola
+   con cada cambio del repositorio, incluidos los latidos y los mensajes que sella el bot.
+4. Pon esa dirección en todos los archivos con el comando del paso 1 (en lugar de la de `pages.dev`).
+
+También sirve **Cloudflare Pages** (pestaña *Pages*, si tu panel la muestra): mismo comando de build y carpeta de
+salida `_site`; te da `https://mensajes-del-futuro.pages.dev`.
 
 ## 4. ENCENDER
 
