@@ -1,0 +1,66 @@
+# THE IGNITION. Switches the receiver on, once ever.
+# Only people with write access to the repository can run it:
+# Actions → "Encender · Switch on" → Run workflow.
+# The moment is bracketed by Bitcoin: the record contains the newest block hash
+# (proof it happened AFTER that block) and is stamped with OpenTimestamps
+# (proof it existed BEFORE a later block).
+name: Encender · Switch on
+
+on:
+  workflow_dispatch:
+    inputs:
+      nota:
+        description: "Mensaje de inauguración (opcional, 280 caracteres) · Inauguration note"
+        required: false
+        default: "Estamos escuchando. · We are listening."
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger
+  cancel-in-progress: false
+
+jobs:
+  ignite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Switch on
+        env:
+          ACTOR: ${{ github.actor }}
+          NOTA: ${{ inputs.nota }}
+        run: python3 tools/rt1.py ignite --by "$ACTOR" --note "$NOTA"
+
+      - name: First heartbeat
+        run: python3 tools/rt1.py heartbeat
+
+      - name: Timestamp with OpenTimestamps
+        continue-on-error: true
+        run: |
+          pip install --quiet opentimestamps-client
+          ots stamp uptime/encendido.json
+          for f in uptime/*/*/*.json; do [ -f "$f.ots" ] || ots stamp "$f"; done
+
+      - name: Update status
+        continue-on-error: true
+        run: python3 tools/rt1.py ledger
+
+      - name: Commit
+        run: |
+          git config user.name "rt1-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A uptime status.json STATUS.md
+          git commit -m "ENCENDIDO · Receiver switched on"
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep $((i * 5)); done
+
+      - name: Archive the moment
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/${GITHUB_REPOSITORY}/" || true
+          curl -fsS -m 120 -o /dev/null "https://web.archive.org/save/https://github.com/${GITHUB_REPOSITORY}/blob/main/uptime/encendido.json" || true

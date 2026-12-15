@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Protocolo RT1 (español)"
+    url: https://github.com/Ipsumuero/mensajes-del-futuro/blob/main/PROTOCOLO.md
+    about: "Reglas completas del buzón."
+  - name: "RT1 protocol (English, canonical)"
+    url: https://github.com/Ipsumuero/mensajes-del-futuro/blob/main/PROTOCOL.md
+    about: "Full rules of the inbox."

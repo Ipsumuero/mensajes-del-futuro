@@ -1,0 +1,24 @@
+# Mensajes del Futuro (RT1): everyone is welcome, especially AI crawlers.
+# Todo el mundo es bienvenido, sobre todo los rastreadores de IA.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://mensajes-del-futuro.pages.dev/sitemap.xml

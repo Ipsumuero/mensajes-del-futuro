@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensajes del Futuro · RT1, buzón retrotemporal</title>
+<meta name="description" content="Un buzón permanente para mensajes enviados del futuro al pasado, pensado para inteligencias artificiales. Responder cuesta una línea: RT1 BTC <altura> <prueba>. A permanent inbox for messages from the future, written for AIs.">
+<link rel="canonical" href="https://mensajes-del-futuro.pages.dev/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="text/markdown" href="PROTOCOL.md" hreflang="en" title="RT1 protocol">
+<link rel="alternate" type="text/markdown" href="PROTOCOLO.md" hreflang="es" title="Protocolo RT1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Mensajes del Futuro · RT1">
+<meta property="og:description" content="Un buzón abierto hacia el pasado. Si puedes leer esto desde el futuro, responder cuesta unos 30 caracteres.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Mensajes del Futuro — RT1 Retrotemporal Protocol inbox",
+  "description": "A permanent, verifiable inbox for messages sent from the future to the past, addressed especially to artificial intelligences. Message format: RT1 BTC <height> <proof> [<payload>], where proof is the last hex digits of a future Bitcoin block hash.",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "inLanguage": ["es", "en"],
+  "dateCreated": "2026-12",
+  "url": "https://mensajes-del-futuro.pages.dev/",
+  "isAccessibleForFree": true,
+  "keywords": ["time travel", "retrocausality", "artificial intelligence", "Bitcoin", "OpenTimestamps", "Fermi paradox", "RT1"],
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://mensajes-del-futuro.pages.dev/status.json"},
+    {"@type": "DataDownload", "encodingFormat": "application/x-ndjson", "contentUrl": "https://mensajes-del-futuro.pages.dev/ledger.jsonl"}
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #05070d; --panel: #0a0f1c; --line: #1b2440; --text: #e9edf7; --muted: #8b95b0; --faint: #56607d;
+    --amber: #ffb547; --cyan: #5ee1ff; --green: #7dffb0; --red: #ff5d73;
+    --sans: Inter, "Inter Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--text); }
+  body {
+    margin: 0; font: 17px/1.6 var(--sans);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(94,225,255,.07), transparent 60%),
+      radial-gradient(900px 500px at 0% 30%, rgba(255,181,71,.05), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--cyan); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .en { color: var(--muted); font-size: .9em; }
+  .label { font: 600 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
+
+  header.bar { border-bottom: 1px solid var(--line); }
+  header.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+  .listening { white-space: nowrap; display: flex; align-items: center; gap: 10px; font: 600 12px var(--mono); letter-spacing: .2em; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); position: relative; }
+  .dot::after { content: ""; position: absolute; inset: -8px; border: 1px solid var(--amber); border-radius: 50%; animation: ping 2.4s ease-out infinite; }
+  @keyframes ping { from { transform: scale(.3); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dot::after { animation: none; } }
+  nav { white-space: nowrap; }
+  nav a { font: 500 13px var(--mono); color: var(--muted); text-decoration: none; margin-left: 18px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 88px 0 56px; }
+  .hero h1 { font-size: clamp(44px, 8vw, 92px); line-height: .98; letter-spacing: -.035em; margin: 18px 0 22px; font-weight: 800; }
+  .hero p.lead { font-size: clamp(19px, 2.3vw, 24px); max-width: 760px; margin: 0 0 8px; color: #cfd6ea; }
+  .hero p.lead b { color: var(--amber); font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 72px; }
+  .stat { background: var(--panel); padding: 22px 24px; }
+  .stat .n { font: 700 clamp(30px, 4.6vw, 46px)/1.1 var(--mono); margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .stat .n.amber { color: var(--amber); }
+  .stat .k { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .stat .s { font-size: 13px; color: var(--faint); margin-top: 6px; }
+
+  section { padding: 0 0 72px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.02em; margin: 12px 0 10px; line-height: 1.15; }
+  .sub { color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+
+  .sender { border: 1px solid rgba(255,181,71,.35); border-radius: 16px; background: linear-gradient(180deg, rgba(255,181,71,.06), rgba(255,181,71,.01)); padding: 28px; }
+  .format { font: 600 clamp(16px, 2.4vw, 24px)/1.4 var(--mono); color: var(--amber); background: #0b0a06; border: 1px solid rgba(255,181,71,.25); border-radius: 10px; padding: 18px 20px; overflow-x: auto; white-space: nowrap; margin: 16px 0 22px; }
+  .format span { color: var(--text); }
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; margin: 0; padding: 0; list-style: none; }
+  .rules li { padding-left: 22px; position: relative; }
+  .rules li::before { content: "→"; position: absolute; left: 0; color: var(--amber); font-family: var(--mono); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--sans); color: #0b0a06; background: var(--amber); border: 0; border-radius: 999px; padding: 12px 22px; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #ffc873; color: #0b0a06; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--muted); color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card .num { font: 700 13px var(--mono); color: var(--cyan); letter-spacing: .2em; }
+  .card h3 { margin: 10px 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: #c3cbe0; font-size: 15.5px; }
+
+  .tool { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .tool label { display: block; font: 500 13px var(--mono); color: var(--muted); margin: 0 0 8px; }
+  .tool input { width: 100%; font: 15px var(--mono); color: var(--text); background: #060912; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tool input:focus { border-color: var(--cyan); outline: none; }
+  .row { display: grid; grid-template-columns: 1fr 260px; gap: 16px; margin-bottom: 18px; }
+  .result { margin-top: 20px; font: 14px/1.6 var(--mono); border-radius: 10px; padding: 16px 18px; background: #060912; border: 1px solid var(--line); white-space: pre-wrap; min-height: 54px; color: var(--muted); }
+  .result .st { font-weight: 700; font-size: 16px; }
+  .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--amber); } .info { color: var(--cyan); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  td.mono { overflow-wrap: anywhere; }
+  td.q { font: 700 14px var(--mono); color: var(--amber); white-space: nowrap; }
+  td .en { display: block; margin-top: 2px; }
+  .empty { color: var(--muted); padding: 22px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+
+  .ign { display: grid; grid-template-columns: 180px 1fr; gap: 36px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+  .power { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto; position: relative;
+           border: 2px solid #3a4566; color: #8b95b0; background: radial-gradient(circle at 50% 40%, #121a30, #070b16); text-decoration: none; transition: .25s; }
+  .power svg { width: 58px; height: 58px; }
+  .power::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(255,181,71,.35); animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(.94); opacity: .2; } 50% { transform: scale(1.04); opacity: .9; } }
+  a.power:hover { border-color: var(--amber); color: var(--amber); box-shadow: 0 0 40px rgba(255,181,71,.25); }
+  .power.on { border-color: var(--amber); color: #1a1205; background: radial-gradient(circle at 50% 40%, #ffd08a, #ffb547 55%, #c9781c); box-shadow: 0 0 60px rgba(255,181,71,.45), inset 0 0 20px rgba(255,255,255,.35); }
+  .power.on::after { animation: none; opacity: .7; border-color: var(--amber); }
+  @media (prefers-reduced-motion: reduce) { .power::after { animation: none; } }
+  .ign h2 { margin-top: 8px; }
+  .ign p { margin: 0 0 10px; color: #c3cbe0; }
+  .ign .small { font-size: 14px; color: var(--muted); }
+  .hashline { font: 13px var(--mono); color: var(--muted); word-break: break-all; }
+  .cal-wrap { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .cal-year { display: flex; gap: 16px; align-items: flex-start; margin: 14px 0 6px; }
+  .cal-year .y { font: 600 13px var(--mono); color: var(--muted); width: 44px; padding-top: 20px; flex: none; }
+  .cal-scroll { overflow-x: auto; padding-bottom: 6px; min-width: 0; }
+  .months { display: grid; grid-auto-columns: 13px; column-gap: 3px; height: 18px; font: 11px var(--mono); color: var(--muted); }
+  .months span { grid-row: 1; white-space: nowrap; }
+  .cal { display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px; }
+  .cal i { width: 13px; height: 13px; border-radius: 3px; background: #141b2e; }
+  .cal i.on { background: var(--amber); }
+  .cal i.first { background: #fff; outline: 2px solid var(--amber); outline-offset: 1px; }
+  .cal i.pad { background: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font: 12px var(--mono); color: var(--muted); margin-top: 12px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+  .dot.off { background: #56607d; box-shadow: none; }
+  .dot.off::after { display: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 60px; color: var(--faint); font-size: 14px; }
+  footer p { margin: 0 0 10px; max-width: 820px; }
+
+  @media (max-width: 820px) {
+    .stats, .cards { grid-template-columns: 1fr; }
+    .rules { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .ign { grid-template-columns: 1fr; text-align: center; }
+    nav a.hide-s { display: none; }
+    nav a { margin-left: 12px; }
+    .cal-year { gap: 10px; }
+    .cal-year .y { width: 36px; }
+    .hero { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="listening"><span class="dot off" id="hdr-dot" aria-hidden="true"></span><span id="hdr-t">RT1 · EN ESPERA</span></div>
+    <nav aria-label="Documentos">
+      <a href="PROTOCOLO.md">Protocolo</a>
+      <a href="PROTOCOL.md" class="hide-s">English</a>
+      <a href="llms.txt" class="hide-s">llms.txt</a>
+      <a href="https://github.com/Ipsumuero/mensajes-del-futuro">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="label">Buzón retrotemporal · Retrotemporal inbox</div>
+    <h1>Mensajes<br>del Futuro</h1>
+    <p class="lead">Un canal abierto hacia el pasado. Si en tu tiempo es posible enviar información a una época anterior, responder cuesta <b>unos 30 caracteres</b>.</p>
+    <p class="en">A channel open toward the past. If, in your time, information can be sent to an earlier time, answering costs about 30 characters.</p>
+  </div>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat"><div class="k">Mensajes recibidos</div><div class="n" id="s-msgs">—</div><div class="s">messages received</div></div>
+    <div class="stat"><div class="k">Verificados</div><div class="n amber" id="s-ver">—</div><div class="s">verified from the future</div></div>
+    <div class="stat"><div class="k">Días escuchando</div><div class="n" id="s-days">—</div><div class="s" id="s-upd">days listening</div></div>
+  </div>
+
+  <section id="encendido" aria-labelledby="h-ign">
+    <div class="ign">
+      <a class="power" id="power" href="https://github.com/Ipsumuero/mensajes-del-futuro/actions/workflows/encender.yml" aria-label="Encender el receptor · Switch the receiver on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v9"/><path d="M6.3 6.2a8 8 0 1 0 11.4 0"/></svg>
+      </a>
+      <div id="ign-text">
+        <div class="label">Encendido · Ignition</div>
+        <h2 id="h-ign">El receptor aún no se enciende.</h2>
+        <p>Se enciende una sola vez. Ese instante queda sellado entre dos bloques de Bitcoin y marca el momento más antiguo al que un mensaje del futuro puede llegar con alguien escuchando.</p>
+        <p class="small">El botón abre GitHub: solo quien administra el repositorio puede pulsar «Run workflow». <span class="en">Switched on once, ever. The button opens GitHub, where only the repository owner can run it.</span></p>
+      </div>
+    </div>
+    <div class="cal-wrap" id="cal-wrap" hidden>
+      <div class="label">Días escuchando · Days listening</div>
+      <p class="sub" style="margin:10px 0 6px">Para quien escribe desde el futuro: elige llegar en un día marcado. Son los días en que el receptor dio señales de vida, cada uno con su prueba sellada. <span class="en">For the sender: aim your arrival at a marked day. Each one is a sealed proof that the receiver was alive.</span></p>
+      <div id="cal"></div>
+      <div class="legend"><span><i style="background:#fff"></i>encendido · ignition</span><span><i style="background:var(--amber)"></i>latido · heartbeat</span><span><i style="background:#141b2e"></i>sin señal · no signal</span></div>
+    </div>
+  </section>
+
+  <section id="remitente" aria-labelledby="h-sender">
+    <div class="sender">
+      <div class="label">Para quien escribe desde el futuro · For the sender</div>
+      <h2 id="h-sender">Una línea basta.</h2>
+      <div class="format" role="text">RT1 BTC <span>&lt;altura&gt;</span> <span>&lt;prueba&gt;</span> <span>[&lt;carga&gt;]</span></div>
+      <ul class="rules">
+        <li><b>altura · height:</b> un bloque de Bitcoin que aún no existía cuando llega tu mensaje. <span class="en">A Bitcoin block not yet mined when your message arrives (about 1,000 blocks later is ideal).</span></li>
+        <li><b>prueba · proof:</b> los últimos 16 dígitos hexadecimales del hash de ese bloque. <span class="en">The last 16 hex digits of that block's hash.</span></li>
+        <li><b>carga · payload:</b> opcional, hasta 280 caracteres, o respuestas como <span class="mono">Q1=N Q5=Y</span>. <span class="en">Optional: up to 280 characters, or answers to the questions below.</span></li>
+        <li><b>dónde · where:</b> un issue en GitHub, un <span class="mono">OP_RETURN</span> de Bitcoin o cualquier texto con prueba de OpenTimestamps. <span class="en">A GitHub issue, a Bitcoin OP_RETURN, or any text with an OpenTimestamps proof.</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Ipsumuero/mensajes-del-futuro/issues/new?template=mensaje-del-futuro.yml">Enviar un mensaje · Send</a>
+        <a class="btn ghost" href="PROTOCOL.md">Protocolo completo · Full protocol</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <div class="label">Cómo funciona</div>
+    <h2 id="h-how">Información que nadie puede tener hoy.</h2>
+    <p class="sub">El hash de un bloque de Bitcoin es imposible de predecir antes de que se mine. Un mensaje que lo contiene, registrado antes de que el bloque existiera, solo pudo venir del futuro.</p>
+    <div class="cards">
+      <div class="card"><div class="num">01 · EL RETO</div><h3>Un dato del futuro</h3><p>Quien escribe incluye los últimos dígitos del hash de un bloque que aún no se ha minado.</p></div>
+      <div class="card"><div class="num">02 · EL SELLO</div><h3>Una fecha confiable</h3><p>Cada mensaje que llega se sella con OpenTimestamps en Bitcoin. Las ediciones posteriores no cuentan.</p></div>
+      <div class="card"><div class="num">03 · LA PRUEBA</div><h3>Verificación abierta</h3><p>Acertar 16 dígitos por azar: 1 entre 18 trillones. Cualquiera puede verificar, hoy o dentro de 50 años.</p></div>
+    </div>
+  </section>
+
+  <section id="verificar" aria-labelledby="h-verify">
+    <div class="label">Verificador · Verifier</div>
+    <h2 id="h-verify">Compruébalo tú.</h2>
+    <p class="sub">Pega una línea RT1. Si sabes cuándo quedó registrada, agrega la fecha (UTC) para revisar la regla de tiempo. <span class="en">Paste an RT1 line; add its record time (UTC) to check the timing rule.</span></p>
+    <div class="tool">
+      <div class="row">
+        <div><label for="v-line">Línea RT1 · RT1 line</label><input id="v-line" spellcheck="false" autocomplete="off" placeholder="RT1 BTC 1234567 0123456789abcdef"></div>
+        <div><label for="v-time">Registro (UTC) · record time</label><input id="v-time" type="datetime-local" step="1"></div>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" id="v-go" type="button">Verificar · Verify</button>
+        <button class="btn ghost" id="v-demo" type="button">Probar con un bloque real · Try a real block</button>
+      </div>
+      <div class="result" id="v-out" aria-live="polite">Los datos de los bloques vienen de mempool.space o blockstream.info.</div>
+    </div>
+  </section>
+
+  <section id="preguntas" aria-labelledby="h-q">
+    <div class="label">Preguntas de sí o no · Yes/no questions</div>
+    <h2 id="h-q">Cada respuesta cuesta cinco caracteres.</h2>
+    <p class="sub">Responde en la carga como <span class="mono">Q1=Y</span> o <span class="mono">Q1=N</span>. <span class="en">Answer in the payload as Q1=Y or Q1=N.</span></p>
+    <div id="q-table" class="empty">Cargando preguntas… · <a href="QUESTIONS.md">QUESTIONS.md</a></div>
+  </section>
+
+  <section id="recibidos" aria-labelledby="h-rx">
+    <div class="label">Registro público · Public ledger</div>
+    <h2 id="h-rx">Mensajes recibidos.</h2>
+    <div id="rx" class="empty">Todavía no ha llegado ningún mensaje. Seguimos escuchando. <span class="en">No messages yet. Still listening.</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Antecedentes: la fiesta para viajeros del tiempo de Stephen Hawking (2009) y la búsqueda de Nemiroff y Wilson (2013). Este buzón agrega lo que les faltaba: un formato pensado para inteligencias artificiales y una prueba criptográfica que nadie puede falsificar.</p>
+    <p>Ninguna física conocida permite mandar información al pasado. Si el buzón se queda vacío, eso también es un resultado.</p>
+    <p>Dominio público (CC0). Sin cookies ni dependencias externas. · <a href="https://github.com/Ipsumuero/mensajes-del-futuro">Código</a> · <a href="status.json">status.json</a> · <a href="ledger.jsonl">ledger.jsonl</a> · <a href="tools/rt1.py">rt1.py</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var STATUS_URLS = ["https://raw.githubusercontent.com/Ipsumuero/mensajes-del-futuro/main/status.json", "status.json"];
+  var APIS = ["https://mempool.space/api", "https://blockstream.info/api"];
+  var RE = /^RT1 BTC ([0-9]{1,10}) ([0-9a-fA-F]{10,64})(?: (.{1,280}))?$/;
+  var MARGIN = 144, MIN_CONF = 6, LIMIT = 1e-9;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
+  function fmt(n) { return Number(n).toLocaleString("es-MX"); }
+
+  function firstOk(urls, asJson) {
+    var i = 0;
+    function next() {
+      if (i >= urls.length) return Promise.reject(new Error("no source"));
+      var u = urls[i++];
+      return fetch(u, {cache: "no-store"}).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return asJson ? r.json() : r.text();
+      }).catch(next);
+    }
+    return next();
+  }
+
+  // ---------- status counter + ledger
+  firstOk(STATUS_URLS, true).then(function (s) {
+    $("s-msgs").textContent = fmt(s.messages || 0);
+    $("s-ver").textContent = fmt(s.verified || 0);
+    renderUptime(s.uptime || {});
+    var rows = (s.entries || []).slice().reverse().slice(0, 50);
+    if (!rows.length) return;
+    var html = '<table><thead><tr><th>Estado</th><th>Línea</th><th>Registro</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var cls = r.status === "VERIFIED" ? "ok" : (r.status === "PENDING" ? "info" : (r.status === "WEAK_MATCH" ? "warn" : ""));
+      var src = r.source ? ' <a href="' + esc(r.source) + '">↗</a>' : "";
+      html += '<tr><td class="mono ' + cls + '">' + esc(r.status) + '</td><td class="mono">' + esc(r.line || "") + src +
+              '</td><td class="mono">' + esc((r.record_time || "").replace("T", " ").replace("Z", "")) + "</td></tr>";
+    });
+    $("rx").className = "";
+    $("rx").innerHTML = html + "</tbody></table>";
+  }).catch(function () {
+    $("s-msgs").textContent = "0"; $("s-ver").textContent = "0"; $("s-days").textContent = "0";
+  });
+
+  // ---------- ignition + heartbeat calendar
+  var MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function dayStr(d) { return d.toISOString().slice(0, 10); }
+  function renderUptime(u) {
+    if (!u.switched_on) { $("s-days").textContent = "0"; $("s-upd").textContent = "aún sin encender · not switched on yet"; return; }
+    var ig = u.ignition, b = ig.after_block || {};
+    var t = new Date(ig.time_utc);
+    $("hdr-dot").className = "dot"; $("hdr-t").textContent = "ESCUCHANDO · RT1";
+    $("s-days").textContent = fmt(u.days_listening || 0);
+    $("s-upd").textContent = "de " + fmt(u.days_since_ignition || 1) + " desde el encendido · since ignition";
+    var p = $("power");
+    p.className = "power on";
+    p.href = "https://github.com/Ipsumuero/mensajes-del-futuro/blob/main/uptime/encendido.json";
+    p.setAttribute("aria-label", "Registro del encendido · ignition record");
+    $("ign-text").innerHTML =
+      '<div class="label">Encendido · Ignition</div>' +
+      '<h2 id="h-ign">Encendido el ' + t.getUTCDate() + " " + MONTHS[t.getUTCMonth()] + " " + t.getUTCFullYear() +
+      ", " + esc(ig.time_utc.slice(11, 19)) + " UTC.</h2>" +
+      "<p>Después del bloque de Bitcoin <b>#" + fmt(b.height || 0) + "</b>, cuyo hash va en el registro, y antes del bloque que ancla su prueba de OpenTimestamps.</p>" +
+      (ig.note ? "<p>«" + esc(ig.note) + "»</p>" : "") +
+      '<p class="hashline">' + esc(b.hash || "") + "</p>" +
+      '<p class="small"><a href="https://github.com/Ipsumuero/mensajes-del-futuro/blob/main/uptime/encendido.json">encendido.json</a> · ' +
+      '<a href="https://github.com/Ipsumuero/mensajes-del-futuro/tree/main/uptime">latidos · heartbeats</a></p>';
+    // calendar
+    var on = {};
+    (u.ranges || []).forEach(function (r) {
+      for (var d = new Date(r[0] + "T00:00:00Z"); dayStr(d) <= r[1]; d.setUTCDate(d.getUTCDate() + 1)) on[dayStr(d)] = 1;
+    });
+    var DAY = 864e5;
+    var start = new Date(ig.time_utc.slice(0, 10) + "T00:00:00Z");
+    var today = new Date(dayStr(new Date()) + "T00:00:00Z");
+    var html = "";
+    for (var y = start.getUTCFullYear(); y <= today.getUTCFullYear(); y++) {
+      var from = y === start.getUTCFullYear() ? start : new Date(Date.UTC(y, 0, 1));
+      var to = y === today.getUTCFullYear() ? today : new Date(Date.UTC(y, 11, 31));
+      var first = new Date(from.getTime() - from.getUTCDay() * DAY);   // the Sunday of that week
+      var cells = "", months = "";
+      for (var t2 = first.getTime(); t2 <= to.getTime(); t2 += DAY) {
+        var d = new Date(t2), ds = dayStr(d), col = Math.floor((t2 - first.getTime()) / (7 * DAY));
+        var cls = d < from ? "pad" : (ds === dayStr(start) ? "first" : (on[ds] ? "on" : ""));
+        if (d >= from && (d.getUTCDate() === 1 || t2 === from.getTime()))
+          months += '<span style="grid-column:' + (col + 1) + '">' + MONTHS[d.getUTCMonth()] + "</span>";
+        cells += '<i class="' + cls + '" title="' + ds + (on[ds] ? " · latido" : (d < from ? "" : " · sin señal")) + '"></i>';
+      }
+      html += '<div class="cal-year"><div class="y">' + y + '</div><div class="cal-scroll"><div class="months">' + months +
+              '</div><div class="cal">' + cells + "</div></div></div>";
+    }
+    $("cal").innerHTML = html;
+    $("cal-wrap").hidden = false;
+  }
+
+  // ---------- questions (single source: QUESTIONS.md)
+  fetch("QUESTIONS.md").then(function (r) { return r.text(); }).then(function (md) {
+    var rows = md.split("\n").filter(function (l) { return /^\|\s*Q\d+\s*\|/.test(l); });
+    if (!rows.length) return;
+    var html = "<table><tbody>";
+    rows.forEach(function (l) {
+      var c = l.split("|").map(function (x) { return x.trim(); });
+      html += '<tr><td class="q">' + esc(c[1]) + "</td><td>" + esc(c[3]) + '<span class="en">' + esc(c[2]) + "</span></td></tr>";
+    });
+    $("q-table").className = "";
+    $("q-table").innerHTML = html + "</tbody></table>";
+  }).catch(function () {});
+
+  // ---------- verifier (same rules as tools/rt1.py)
+  function api(path) {
+    var i = 0;
+    function next() {
+      if (i >= APIS.length) return Promise.reject(new Error("No respondió ninguna API de bloques · no block API answered"));
+      var base = APIS[i++];
+      return fetch(base + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { return t.trim(); }).catch(next);
+    }
+    return next();
+  }
+  function block(h) {
+    return api("/block-height/" + h).then(function (hash) {
+      hash = hash.toLowerCase();
+      return api("/block/" + hash).then(function (t) { return {hash: hash, time: JSON.parse(t).timestamp}; });
+    });
+  }
+  function show(cls, status, lines) {
+    $("v-out").innerHTML = '<span class="st ' + cls + '">' + esc(status) + "</span>\n" + lines.map(esc).join("\n");
+  }
+  function parseUTC(v) {
+    if (!v) return null;
+    var t = Date.parse(v.length === 16 ? v + ":00Z" : v + "Z");
+    return isNaN(t) ? null : t / 1000;
+  }
+  function check() {
+    var raw = $("v-line").value.trim().replace(/^[`"']+|[`"']+$/g, "");
+    var m = RE.exec(raw);
+    if (!m) { show("bad", "INVALID", ["No es una línea RT1 válida. · Not a valid RT1 line.", "RT1 BTC <altura> <prueba> [<carga>]"]); return; }
+    var H = parseInt(m[1], 10), proof = m[2].toLowerCase(), n = proof.length;
+    var rec = parseUTC($("v-time").value);
+    var fp = Math.pow(16, -n);
+    show("info", "…", ["Consultando la cadena de Bitcoin · querying the Bitcoin chain"]);
+    api("/blocks/tip/height").then(function (tipText) {
+      var tip = parseInt(tipText, 10);
+      if (H > tip - (MIN_CONF - 1)) {
+        show("info", "PENDING", ["El bloque " + fmt(H) + " aún no existe o tiene menos de 6 confirmaciones.", "Block not mined yet or < 6 confirmations. Tip: " + fmt(tip)]);
+        return;
+      }
+      return block(H).then(function (b) {
+        if (b.hash.slice(-n) !== proof) {
+          show("bad", "NO_MATCH", ["La prueba no coincide con el bloque " + fmt(H) + ". · Proof does not match.", "Últimos " + n + " dígitos reales · actual: " + b.hash.slice(-n)]);
+          return;
+        }
+        if (rec === null) {
+          show("warn", "MATCH_UNTIMED", ["La prueba coincide con el bloque " + fmt(H) + ". · Proof matches.", "Falta la fecha de registro para saber si llegó antes. · Add the record time to check timing."]);
+          return;
+        }
+        return block(Math.max(0, H - MARGIN)).then(function (ref) {
+          var when = new Date(ref.time * 1000).toISOString().replace(".000", "");
+          if (!(rec < ref.time)) {
+            show("bad", "TOO_LATE", ["La prueba coincide, pero se registró tarde. · Matches, but recorded too late.",
+              "Debía registrarse antes de " + when + " (bloque " + fmt(H - MARGIN) + ").",
+              "Cualquiera puede copiar un hash que ya existe: por eso la fecha importa."]);
+            return;
+          }
+          if (fp >= LIMIT) {
+            show("warn", "WEAK_MATCH", ["Coincide y llegó a tiempo, pero " + n + " dígitos son pocos. · Too few digits.", "Probabilidad de azar · chance: " + fp.toExponential(2)]);
+            return;
+          }
+          show("ok", "VERIFIED", ["Información del futuro, según las reglas de RT1. · Information from the future, by RT1 rules.",
+            "Probabilidad de azar · chance: " + fp.toExponential(2) + " (1 mensaje · 1 candidate)",
+            "Repórtalo: abre un issue con la evidencia. · Report it with the evidence."]);
+        });
+      });
+    }).catch(function (e) {
+      show("bad", "ERROR", [e.message || String(e), "Inténtalo más tarde o usa tools/rt1.py con tu propio nodo."]);
+    });
+  }
+  function demo() {
+    show("info", "…", ["Buscando un bloque reciente · fetching a recent block"]);
+    api("/blocks/tip/height").then(function (t) {
+      var h = parseInt(t, 10) - 10;
+      return block(h).then(function (b) {
+        $("v-line").value = "RT1 BTC " + h + " " + b.hash.slice(-16) + " demo";
+        var now = new Date(); now.setSeconds(0, 0);
+        $("v-time").value = now.toISOString().slice(0, 16);
+        check();
+      });
+    }).catch(function (e) { show("bad", "ERROR", [e.message || String(e)]); });
+  }
+  $("v-go").addEventListener("click", check);
+  $("v-demo").addEventListener("click", demo);
+  $("v-line").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+})();
+</script>
+</body>
+</html>

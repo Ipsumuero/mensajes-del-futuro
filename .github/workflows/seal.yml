@@ -1,0 +1,70 @@
+# Seals every RT1 line that arrives as a new issue or comment:
+# ledger entry + OpenTimestamps proof + reply. Only the text as first received counts.
+name: Sellar mensajes · Seal messages
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ledger
+  cancel-in-progress: false
+
+jobs:
+  seal:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The event text is read from $GITHUB_EVENT_PATH by Python, never pasted into the shell.
+      - name: Record RT1 lines
+        id: ingest
+        run: python3 tools/rt1.py ingest-github
+
+      - name: Timestamp with OpenTimestamps
+        if: steps.ingest.outputs.count != '0'
+        continue-on-error: true
+        env:
+          IDS: ${{ steps.ingest.outputs.ids }}
+        run: |
+          pip install --quiet opentimestamps-client
+          for id in $IDS; do ots stamp "ledger/seals/$id.txt"; done
+
+      - name: Evaluate
+        if: steps.ingest.outputs.count != '0'
+        continue-on-error: true
+        run: python3 tools/rt1.py ledger
+
+      - name: Commit
+        if: steps.ingest.outputs.count != '0'
+        env:
+          IDS: ${{ steps.ingest.outputs.ids }}
+        run: |
+          git config user.name "rt1-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger status.json STATUS.md
+          git commit -m "Seal RT1: $IDS"
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep $((i * 5)); done
+
+      - name: Reply
+        if: steps.ingest.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ steps.ingest.outputs.ids }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "📡 Recibido y sellado · Received and sealed: \`$IDS\`
+
+          Se evaluará cuando el bloque objetivo tenga 6 confirmaciones. · It will be evaluated once the target block has 6 confirmations.
+          Estado · status: [STATUS.md](https://github.com/$GITHUB_REPOSITORY/blob/main/STATUS.md)"

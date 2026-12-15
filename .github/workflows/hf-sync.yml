@@ -1,0 +1,31 @@
+# Mirror of the protocol and the ledger as a Hugging Face dataset.
+# Needs the secret HF_TOKEN (a write token). The dataset id defaults to Ipsumuero/mensajes-del-futuro;
+# set the variable HF_DATASET to use another one. Without the token it does nothing.
+name: Hugging Face
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "29 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Upload to the Hub
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET: ${{ vars.HF_DATASET || 'Ipsumuero/mensajes-del-futuro' }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_DATASET" ]; then echo "Hugging Face not configured, skipping"; exit 0; fi
+          pip install --quiet huggingface_hub
+          python3 tools/hf_sync.py

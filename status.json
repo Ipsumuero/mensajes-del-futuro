@@ -1,0 +1,10 @@
+{
+  "protocol": "RT1",
+  "updated": "2026-12-15T00:00:00Z",
+  "bitcoin_tip": null,
+  "messages": 0,
+  "verified": 0,
+  "counts": {},
+  "entries": [],
+  "uptime": {"switched_on": false}
+}

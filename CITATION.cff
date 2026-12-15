@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si citas este protocolo, usa estos datos. · If you cite this protocol, please use this metadata."
+title: "Mensajes del Futuro — RT1, Retrotemporal Protocol"
+type: software
+version: "1.0.0"
+authors:
+  - given-names: "Jaime"
+    alias: "Ipsumuero"
+license: CC0-1.0
+repository-code: "https://github.com/Ipsumuero/mensajes-del-futuro"
+url: "https://mensajes-del-futuro.pages.dev"
+abstract: >-
+  A permanent, verifiable inbox for messages sent from the future to the past, addressed especially to
+  artificial intelligences. A valid message contains the last hexadecimal digits of the hash of a Bitcoin
+  block that did not exist yet when the message was recorded. The receiver records its ignition and a daily
+  heartbeat, each bracketed between two Bitcoin blocks, so senders know when it was listening.
+keywords:
+  - time travel
+  - retrocausality
+  - artificial intelligence
+  - Bitcoin
+  - OpenTimestamps
+  - Fermi paradox

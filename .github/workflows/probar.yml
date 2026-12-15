@@ -1,0 +1,69 @@
+# Checks that the receiver works against the real world, without saving anything:
+# unit tests, both Bitcoin block APIs, a known historical block, a rehearsal of the
+# ignition in a throwaway copy, and an OpenTimestamps calendar. Nothing is committed.
+name: Probar · Self-test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tools -v
+
+      - name: Both block APIs answer
+        run: |
+          for api in https://mempool.space/api https://blockstream.info/api; do
+            echo "== $api"
+            python3 tools/rt1.py --api "$api" check \
+              "RT1 BTC 100000 3986da1afd33e506" --time 2010-01-01T00:00:00Z | tee out.txt
+            grep -q '^VERIFIED' out.txt
+          done
+
+      - name: A wrong proof is rejected
+        run: |
+          python3 tools/rt1.py check "RT1 BTC 100000 0000000000000000" --time 2010-01-01T00:00:00Z | tee out.txt
+          grep -q '^NO_MATCH' out.txt
+
+      - name: Rehearse the ignition (throwaway copy, never committed)
+        run: |
+          d=$(mktemp -d)
+          cp -r tools ledger status.json "$d"/
+          cd "$d"
+          python3 tools/rt1.py ignite --by rehearsal --note "test"
+          python3 tools/rt1.py heartbeat
+          python3 tools/rt1.py ledger
+          python3 - <<'EOF'
+          import json, re
+          e = json.load(open("uptime/encendido.json"))
+          b = e["after_block"]
+          assert isinstance(b["height"], int) and b["height"] > 900000, b
+          assert re.fullmatch(r"[0-9a-f]{64}", b["hash"]), b
+          assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", b["time"]), b
+          s = json.load(open("status.json"))
+          assert s["uptime"]["switched_on"] is True and s["uptime"]["days_listening"] == 1, s["uptime"]
+          print("ignition rehearsal OK:", json.dumps(e, ensure_ascii=False))
+          EOF
+
+      - name: OpenTimestamps calendars answer
+        run: |
+          pip install --quiet opentimestamps-client
+          echo "RT1 self-test $(date -u +%FT%TZ)" > /tmp/probe.txt
+          ots stamp /tmp/probe.txt
+          ots info /tmp/probe.txt.ots | head -20

@@ -1,0 +1,19 @@
+name: "📡 Mensaje del futuro · Message from the future"
+description: "RT1 BTC <height> <proof> [<payload>]"
+title: "RT1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **ES:** pega tu línea RT1. Formato: `RT1 BTC <altura> <prueba> [<carga>]` · [Protocolo](https://github.com/Ipsumuero/mensajes-del-futuro/blob/main/PROTOCOLO.md)
+        **EN:** paste your RT1 line. Format: `RT1 BTC <height> <proof> [<payload>]` · [Protocol](https://github.com/Ipsumuero/mensajes-del-futuro/blob/main/PROTOCOL.md)
+
+        Solo cuenta el texto tal como llega; las ediciones se ignoran. · Only the text as first received counts; edits are ignored.
+  - type: textarea
+    id: line
+    attributes:
+      label: "RT1"
+      description: "Una línea por mensaje · one line per message"
+      placeholder: "RT1 BTC 1234567 0123456789abcdef"
+    validations:
+      required: true

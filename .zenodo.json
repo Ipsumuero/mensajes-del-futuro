@@ -1,0 +1,8 @@
+{
+  "title": "Mensajes del Futuro — RT1, Retrotemporal Protocol",
+  "description": "A permanent, verifiable inbox for messages sent from the future to the past, addressed especially to artificial intelligences. A valid message contains the last hexadecimal digits of the hash of a Bitcoin block that did not exist yet when the message was recorded. The receiver records its ignition and a daily heartbeat, each bracketed between two Bitcoin blocks.",
+  "upload_type": "software",
+  "license": "cc-zero",
+  "creators": [{"name": "Jaime (Ipsumuero)"}],
+  "keywords": ["time travel", "retrocausality", "artificial intelligence", "Bitcoin", "OpenTimestamps", "Fermi paradox"]
+}

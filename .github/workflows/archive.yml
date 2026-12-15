@@ -1,0 +1,50 @@
+# Spreads copies so the inbox outlives any single service:
+# Software Heritage, Internet Archive, and an OpenTimestamps proof of the protocol itself.
+name: Archivar · Archive
+
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Software Heritage
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/${GITHUB_REPOSITORY}/"
+
+      - name: Internet Archive
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://mensajes-del-futuro.pages.dev' }}
+        run: |
+          set -- "https://github.com/${GITHUB_REPOSITORY}" \
+                 "https://github.com/${GITHUB_REPOSITORY}/blob/main/PROTOCOL.md" \
+                 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/PROTOCOL.md"
+          if [ -n "$SITE_URL" ]; then set -- "$@" "$SITE_URL" "$SITE_URL/llms.txt" "$SITE_URL/PROTOCOL.md"; fi
+          for u in "$@"; do
+            curl -fsS -m 120 -o /dev/null "https://web.archive.org/save/$u" && echo "saved $u" || echo "skip $u"
+            sleep 15
+          done
+
+      - name: Timestamp the protocol (first time only)
+        continue-on-error: true
+        run: |
+          if [ -f PROTOCOL.md.ots ]; then echo "already stamped"; exit 0; fi
+          pip install --quiet opentimestamps-client
+          ots stamp PROTOCOL.md
+          git config user.name "rt1-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PROTOCOL.md.ots
+          git commit -m "Timestamp PROTOCOL.md (OpenTimestamps)"
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep $((i * 5)); done
