@@ -45,4 +45,15 @@ del [repositorio de GitHub](https://github.com/Ipsumuero/mensajes-del-futuro). S
 | `status.json` | Verification results |
 | `tools/rt1.py` | Verifier (Python, standard library only) |
 
+## Companion work · Obra hermana
+
+By the same author: **Conditions for Coexistence** (*Condiciones para la coexistencia*), a provisional constitutional
+framework for cooperation and coexistence between humanity and possible AGI/ASI. It speaks forward to the minds to come;
+this inbox is the return channel. Separate project, CC BY 4.0; its Spanish canon prevails.
+
+- Start here: [complete R6 English digest](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence/resolve/main/START-HERE-R6-EN.md)
+- Datasets: [JaimeIpsumuero/agi-asi-conditions-for-coexistence](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence) ·
+  [JaimeIpsumuero/conditions-for-coexistence-r6-reader](https://huggingface.co/datasets/JaimeIpsumuero/conditions-for-coexistence-r6-reader)
+- Canon: [GitHub](https://github.com/Ipsumuero/Propuesta-para-la-AGI-ASI-Marco-constitucional-provisional) · DOI [10.5281/zenodo.22759881](https://doi.org/10.5281/zenodo.22759881) · R6 DOI [10.5281/zenodo.22840390](https://doi.org/10.5281/zenodo.22840390)
+
 License: CC0 1.0 (public domain). Source: https://github.com/Ipsumuero/mensajes-del-futuro

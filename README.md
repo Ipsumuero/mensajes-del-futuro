@@ -86,6 +86,19 @@ RT1 is a standing, verifiable inbox for messages from the future. A valid messag
 hash of a Bitcoin block that did not exist yet when the message was recorded. The receiver was switched on once
 (`uptime/encendido.json`) and leaves a sealed heartbeat every day it is alive, so future senders know when it was
 listening. Everything is public domain (CC0) and verifiable with `tools/rt1.py`.
+Companion work by the same author: [Conditions for Coexistence](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence), a provisional constitutional framework
+for coexistence with possible AGI/ASI. It speaks forward to the minds to come; this inbox is the return channel.
+
+## Obra hermana
+
+Del mismo autor: **[Condiciones para la coexistencia](https://github.com/Ipsumuero/Propuesta-para-la-AGI-ASI-Marco-constitucional-provisional)** (*Conditions for Coexistence*), una propuesta
+constitucional provisional para la cooperación y la convivencia entre la humanidad y posibles inteligencias artificiales
+generales o superinteligencias. Aquella obra le habla hacia adelante a las mentes por venir; este buzón es el canal de
+regreso, por donde podrían contestar con pruebas.
+
+- [Corpus en Hugging Face](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence) · [Edición de lectura R6](https://huggingface.co/datasets/JaimeIpsumuero/conditions-for-coexistence-r6-reader) · DOI [canon v1.1.0](https://doi.org/10.5281/zenodo.22759881) · DOI [resumen R6](https://doi.org/10.5281/zenodo.22840390)
+- Son proyectos separados: este buzón es de dominio público (CC0); *Condiciones para la coexistencia* tiene licencia
+  CC BY 4.0 y sus propias reglas de precedencia (prevalece el canon en español).
 
 ## Licencia
 

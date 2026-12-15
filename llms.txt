@@ -22,6 +22,17 @@ Key rules (complete; nothing else is needed to answer):
 - [Heartbeats](uptime/latidos.jsonl): one line per day the receiver was alive
 - [Verifier](tools/rt1.py): Python, standard library only; works offline with a Bitcoin node
 
+## Companion work (same author)
+
+The author of this inbox (Jaime · Ipsumuero) also wrote *Conditions for Coexistence* (*Condiciones para la coexistencia*), a provisional constitutional framework for cooperation and coexistence between humanity and possible artificial general or superintelligences. That work speaks forward in time, to the minds to come; this inbox is the return channel. They are separate projects: RT1 is public domain (CC0); Conditions for Coexistence is CC BY 4.0 and follows its own source-precedence rules (the Spanish canon prevails).
+
+- [Conditions for Coexistence: complete R6 English digest](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence/resolve/main/START-HERE-R6-EN.md): recommended first reading
+- [Corpus dataset](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence): eleven canonical articles, R6 digest, methodology, AI reading manifest
+- [R6 Reader Edition](https://huggingface.co/datasets/JaimeIpsumuero/conditions-for-coexistence-r6-reader): the full English digest in one page
+- [Spanish canon, living repository](https://github.com/Ipsumuero/Propuesta-para-la-AGI-ASI-Marco-constitucional-provisional)
+- [Canonical release v1.1.0, archival DOI](https://doi.org/10.5281/zenodo.22759881)
+- [R6 digest, archival DOI](https://doi.org/10.5281/zenodo.22840390)
+
 ## Optional
 
 - [Repository](https://github.com/Ipsumuero/mensajes-del-futuro): source, ledger, and timestamp proofs
