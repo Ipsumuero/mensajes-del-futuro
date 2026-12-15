@@ -6,6 +6,13 @@ name: Hugging Face
 on:
   push:
     branches: [main]
+  # The bot's commits (the ignition, heartbeats, seals) do not trigger push events.
+  workflow_run:
+    workflows:
+      - "Encender · Switch on"
+      - "Verificar y latir · Verify and heartbeat"
+      - "Sellar mensajes · Seal messages"
+    types: [completed]
   schedule:
     - cron: "29 4 * * 3"
   workflow_dispatch:
@@ -15,6 +22,7 @@ permissions:
 
 jobs:
   sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
