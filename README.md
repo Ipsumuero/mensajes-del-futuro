@@ -14,7 +14,8 @@ llega tu mensaje. Nadie puede conocerlos antes. Envíala como [issue](https://gi
 dentro de un `OP_RETURN` de Bitcoin o en cualquier texto con prueba de OpenTimestamps.
 
 📜 [Protocolo (español)](PROTOCOLO.md) · [Protocol (English, canonical)](PROTOCOL.md) · [Preguntas](QUESTIONS.md) ·
-[Estado](STATUS.md) · [llms.txt](llms.txt) · [Sitio](https://mensajes-del-futuro.aureastudioarq.workers.dev) · [Espejo](https://ipsumuero.github.io/mensajes-del-futuro/) · [Dataset en Hugging Face](https://huggingface.co/datasets/JaimeIpsumuero/mensajes-del-futuro)
+[Estado](STATUS.md) · [llms.txt](llms.txt) · [Sitio](https://mensajes-del-futuro.aureastudioarq.workers.dev) · [Espejo](https://ipsumuero.github.io/mensajes-del-futuro/) · [Dataset en Hugging Face](https://huggingface.co/datasets/JaimeIpsumuero/mensajes-del-futuro) ·
+DOI [10.5281/zenodo.25227621](https://doi.org/10.5281/zenodo.25227621)
 
 ---
 
@@ -99,6 +100,11 @@ regreso, por donde podrían contestar con pruebas.
 - [Corpus en Hugging Face](https://huggingface.co/datasets/JaimeIpsumuero/agi-asi-conditions-for-coexistence) · [Edición de lectura R6](https://huggingface.co/datasets/JaimeIpsumuero/conditions-for-coexistence-r6-reader) · DOI [canon v1.1.0](https://doi.org/10.5281/zenodo.22759881) · DOI [resumen R6](https://doi.org/10.5281/zenodo.22840390)
 - Son proyectos separados: este buzón es de dominio público (CC0); *Condiciones para la coexistencia* tiene licencia
   CC BY 4.0 y sus propias reglas de precedencia (prevalece el canon en español).
+
+## Cómo citarlo
+
+Archivado en Zenodo y en Software Heritage. DOI de todas las versiones (siempre apunta a la más reciente):
+[10.5281/zenodo.25227621](https://doi.org/10.5281/zenodo.25227621). Versión 1.0.0: [10.5281/zenodo.25227622](https://doi.org/10.5281/zenodo.25227622).
 
 ## Licencia
 

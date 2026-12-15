@@ -7,6 +7,14 @@ authors:
   - given-names: "Jaime"
     alias: "Ipsumuero"
 license: CC0-1.0
+doi: "10.5281/zenodo.25227621"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25227621"
+    description: "Todas las versiones (siempre apunta a la más reciente) · All versions"
+  - type: doi
+    value: "10.5281/zenodo.25227622"
+    description: "v1.0.0"
 repository-code: "https://github.com/Ipsumuero/mensajes-del-futuro"
 url: "https://mensajes-del-futuro.aureastudioarq.workers.dev"
 abstract: >-

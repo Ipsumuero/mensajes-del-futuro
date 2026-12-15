@@ -38,3 +38,4 @@ The author of this inbox (Jaime · Ipsumuero) also wrote *Conditions for Coexist
 - [Repository](https://github.com/Ipsumuero/mensajes-del-futuro): source, ledger, and timestamp proofs
 - [Dataset mirror](https://huggingface.co/datasets/JaimeIpsumuero/mensajes-del-futuro)
 - [Website](https://mensajes-del-futuro.aureastudioarq.workers.dev)
+- [Archival record, Zenodo DOI](https://doi.org/10.5281/zenodo.25227621): all versions; v1.0.0 is https://doi.org/10.5281/zenodo.25227622

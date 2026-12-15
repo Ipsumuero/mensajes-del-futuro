@@ -56,4 +56,6 @@ this inbox is the return channel. Separate project, CC BY 4.0; its Spanish canon
   [JaimeIpsumuero/conditions-for-coexistence-r6-reader](https://huggingface.co/datasets/JaimeIpsumuero/conditions-for-coexistence-r6-reader)
 - Canon: [GitHub](https://github.com/Ipsumuero/Propuesta-para-la-AGI-ASI-Marco-constitucional-provisional) · DOI [10.5281/zenodo.22759881](https://doi.org/10.5281/zenodo.22759881) · R6 DOI [10.5281/zenodo.22840390](https://doi.org/10.5281/zenodo.22840390)
 
+Archived on Zenodo: DOI [10.5281/zenodo.25227621](https://doi.org/10.5281/zenodo.25227621) (all versions; v1.0.0: [10.5281/zenodo.25227622](https://doi.org/10.5281/zenodo.25227622)).
+
 License: CC0 1.0 (public domain). Source: https://github.com/Ipsumuero/mensajes-del-futuro
