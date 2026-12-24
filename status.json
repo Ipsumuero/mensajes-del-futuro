@@ -1,7 +1,7 @@
 {
   "protocol": "RT1",
-  "updated": "2026-12-23T13:46:48Z",
-  "bitcoin_tip": 981310,
+  "updated": "2026-12-24T13:51:02Z",
+  "bitcoin_tip": 981436,
   "messages": 0,
   "verified": 0,
   "counts": {},
@@ -21,14 +21,14 @@
       "repository": "Ipsumuero/mensajes-del-futuro",
       "time_utc": "2026-12-15T07:50:50Z"
     },
-    "days_listening": 9,
-    "days_since_ignition": 9,
+    "days_listening": 10,
+    "days_since_ignition": 10,
     "first": "2026-12-15",
-    "last": "2026-12-23",
+    "last": "2026-12-24",
     "ranges": [
       [
         "2026-12-15",
-        "2026-12-23"
+        "2026-12-24"
       ]
     ]
   }
